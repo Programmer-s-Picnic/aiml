@@ -66,3 +66,30 @@ CSV conventions: training columns contain integer marks 0–100, with exactly on
 For known deterministic passing rules, conventional software is the exact solution. Machine learning is an educational comparison here.
 
 Learn With Champak — https://learnwithchampak.live/
+
+## Configure maximum and passing marks separately for every subject
+The initial 40/100 experiment remains available. For a school with different subject limits, edit `exam_policy.csv`:
+
+```csv
+Subject,MaxMarks,PassMarks
+Maths,100,40
+English,80,35
+Science,50,20
+Hindi,75,30
+History,60,30
+```
+
+Passing requires all individual subject thresholds to be met. Out-of-range marks are invalid, not Fail. The exact conventional application reads the policy CSV; the training generator uses it for labelled examples. The classifier learns from actual marks and Result only (PassMarks are not model inputs). Prediction uses the model's saved maximum marks for validation. When changing the policy, regenerate labels and retrain and test before using the new model.
+
+```sh
+python 11_policy_rules.py exam_policy.csv
+python 12_generate_policy_training.py exam_policy.csv policy_training.csv
+python 13_train_policy_csv.py exam_policy.csv policy_training.csv policy_model.pkl
+python 14_policy_direct_training.py exam_policy.csv policy_direct.pkl
+python 04_predict_direct.py policy_model.pkl
+python 04_predict_direct.py policy_direct.pkl
+python 05_predict_csv.py policy_model.pkl policy_students.csv policy_results.csv
+python 05_predict_csv.py policy_direct.pkl policy_students.csv policy_direct_results.csv
+```
+
+The CSV generator supports changing the subject names, count and each subject's maximum and passing marks without changing its source. Direct examples in script 14 are specific to the sample policy and must be adapted if its schema or labels change. The generic CSV trainer uses the policy for maximum validation, not for learning the pass/fail rule. In the example, 5,010 synthetic rows included 10 targeted boundary examples. The CSV-trained model scored 100% on 1,002 held-out rows, but that finite test does not prove universal correctness.

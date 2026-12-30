@@ -21,13 +21,15 @@ def get_result(marks):
     minimum = min(marks)
     return "Pass" if minimum >= 40 else "Fail"
 
-def prepare_features(df, subjects, enriched=False):
+def prepare_features(df, subjects, enriched=False, max_marks=None):
     missing = [name for name in subjects if name not in df.columns]
     if missing:
         raise ValueError(f"Missing subjects: {missing}")
     marks = df[subjects].apply(pd.to_numeric, errors="raise")
-    if not marks.apply(lambda col: col.between(0, 100)).all().all():
-        raise ValueError("Invalid marks: expected 0 to 100")
+    max_marks = max_marks or {subject: 100 for subject in subjects}
+    for subject in subjects:
+        if not marks[subject].between(0, max_marks[subject]).all():
+            raise ValueError(f"Invalid marks for {subject}: expected 0 to {max_marks[subject]}")
     if not marks.eq(marks.round()).all().all():
         raise ValueError("Marks must be integers")
     if enriched:
@@ -40,9 +42,12 @@ def read_labels(df):
         raise ValueError("Result must contain only Pass or Fail")
     return labels
 
-def save_model(filename, model, subjects, enriched=False):
+def save_model(filename, model, subjects, enriched=False, max_marks=None):
+    package = {"model": model, "subjects": subjects, "enriched": enriched}
+    if max_marks is not None:
+        package["max_marks"] = max_marks
     with open(filename, "wb") as file:
-        pickle.dump({"model": model, "subjects": subjects, "enriched": enriched}, file)
+        pickle.dump(package, file)
 
 def load_model(filename):
     # Only load a pickle file you created or otherwise trust.

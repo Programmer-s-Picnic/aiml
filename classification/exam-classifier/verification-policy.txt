@@ -1,0 +1,59 @@
+Maths (out of 100, pass 40): English (out of 80, pass 35): Science (out of 50, pass 20): Hindi (out of 75, pass 30): History (out of 60, pass 30): Pass
+Subjects: ['Maths', 'English', 'Science', 'Hindi', 'History']
+Records generated: 5010
+Accuracy: 100.0
+[[939   0]
+ [  0  63]]
+|--- History <= 29.50
+|   |--- class: Fail
+|--- History >  29.50
+|   |--- English <= 35.50
+|   |   |--- English <= 34.50
+|   |   |   |--- class: Fail
+|   |   |--- English >  34.50
+|   |   |   |--- Hindi <= 74.50
+|   |   |   |   |--- History <= 30.50
+|   |   |   |   |   |--- class: Pass
+|   |   |   |   |--- History >  30.50
+|   |   |   |   |   |--- Hindi <= 62.00
+|   |   |   |   |   |   |--- class: Fail
+|   |   |   |   |   |--- Hindi >  62.00
+|   |   |   |   |   |   |--- Maths <= 36.50
+|   |   |   |   |   |   |   |--- class: Fail
+|   |   |   |   |   |   |--- Maths >  36.50
+|   |   |   |   |   |   |   |--- class: Pass
+|   |   |   |--- Hindi >  74.50
+|   |   |   |   |--- class: Pass
+|   |--- English >  35.50
+|   |   |--- Maths <= 39.50
+|   |   |   |--- class: Fail
+|   |   |--- Maths >  39.50
+|   |   |   |--- Hindi <= 29.50
+|   |   |   |   |--- class: Fail
+|   |   |   |--- Hindi >  29.50
+|   |   |   |   |--- Science <= 19.50
+|   |   |   |   |   |--- class: Fail
+|   |   |   |   |--- Science >  19.50
+|   |   |   |   |   |--- class: Pass
+
+Direct demonstration model saved (not evaluated)
+Maths (out of 100): English (out of 80): Science (out of 50): Hindi (out of 75): History (out of 60): Predicted result: Pass
+Maths (out of 100): English (out of 80): Science (out of 50): Hindi (out of 75): History (out of 60): Predicted result: Pass
+Students processed: 6
+Results generated successfully
+RollNo,Name,Maths,English,Science,Hindi,History,PredictedResult
+1,Anita,40,35,20,30,30,Pass
+2,Basanti,100,34,50,75,60,Fail
+3,Rahul,90,50,19,40,50,Fail
+4,Amit,75,60,30,50,45,Pass
+5,Priya,100,80,50,75,60,Pass
+6,Rohan,60,50,40,30,29,Fail
+Students processed: 6
+Results generated successfully
+RollNo,Name,Maths,English,Science,Hindi,History,PredictedResult
+1,Anita,40,35,20,30,30,Pass
+2,Basanti,100,34,50,75,60,Fail
+3,Rahul,90,50,19,40,50,Fail
+4,Amit,75,60,30,50,45,Pass
+5,Priya,100,80,50,75,60,Pass
+6,Rohan,60,50,40,30,29,Fail

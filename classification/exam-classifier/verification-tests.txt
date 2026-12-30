@@ -2,8 +2,11 @@ test_columns_and_validation (test_exam_classifier.Tests.test_columns_and_validat
 test_dynamic_schema (test_exam_classifier.Tests.test_dynamic_schema) ... ok
 test_exact_rules (test_exam_classifier.Tests.test_exact_rules) ... ok
 test_pickle_roundtrip (test_exam_classifier.Tests.test_pickle_roundtrip) ... ok
+test_different_maxima_and_invalid_marks (test_subject_policy.PolicyTests.test_different_maxima_and_invalid_marks) ... ok
+test_dynamic_schema_and_validation (test_subject_policy.PolicyTests.test_dynamic_schema_and_validation) ... ok
+test_individual_thresholds (test_subject_policy.PolicyTests.test_individual_thresholds) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.064s
+Ran 7 tests in 0.039s
 
 OK
