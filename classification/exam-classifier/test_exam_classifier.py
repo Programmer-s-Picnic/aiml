@@ -15,13 +15,13 @@ class Tests(unittest.TestCase):
         self.assertEqual(get_result([39]), "Fail")
         self.assertEqual(get_result([40]), "Pass")
         self.assertEqual(get_result([32,99,99]), "Fail")
-        self.assertEqual(get_result([33,42,44]), "Fail")
-        self.assertEqual(get_result([33,42,45]), "Pass")
+        self.assertEqual(get_result([39,75,80]), "Fail")
+        self.assertEqual(get_result([40,75,80]), "Pass")
 
     def test_columns_and_validation(self):
         df = pd.DataFrame({"Name":["Anita"],"Science":[70],"Maths":[90],"English":[82]})
         x = prepare_features(df, ["Maths","English","Science"], True)
-        self.assertEqual(list(x.columns), ["Maths","English","Science","Minimum","Average"])
+        self.assertEqual(list(x.columns), ["Maths","English","Science","Minimum"])
         self.assertEqual(x["Minimum"].iloc[0], 70)
         with self.assertRaises(ValueError):
             prepare_features(df, ["Hindi"])
@@ -40,3 +40,4 @@ class Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

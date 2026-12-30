@@ -19,7 +19,7 @@ predictions = model.predict(X_test)
 print("Raw accuracy:", accuracy_score(y_test, predictions) * 100)
 print(confusion_matrix(y_test, predictions, labels=["Fail", "Pass"]))
 
-# Compare exactly the same split with two additional derived features.
+# Compare exactly the same split with one additional derived feature.
 X_train_new = prepare_features(X_train, subjects, True)
 X_test_new = prepare_features(X_test, subjects, True)
 improved_model = DecisionTreeClassifier(random_state=42)
@@ -37,3 +37,4 @@ if len(sys.argv) > 3:
 
 print(export_text(improved_model, feature_names=list(X_train_new.columns)))
 save_model(model_filename, improved_model, subjects, True)
+

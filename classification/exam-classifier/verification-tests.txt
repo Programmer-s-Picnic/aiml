@@ -4,6 +4,6 @@ test_exact_rules (test_exam_classifier.Tests.test_exact_rules) ... ok
 test_pickle_roundtrip (test_exam_classifier.Tests.test_pickle_roundtrip) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.023s
+Ran 4 tests in 0.064s
 
 OK
