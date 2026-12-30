@@ -1,0 +1,7 @@
+__pycache__/
+*.pkl
+*_results.csv
+training_data.csv
+five_subject_training.csv
+new_policy_training.csv
+results.csv

@@ -1,0 +1,115 @@
+['Fail' 'Pass' 'Fail' 'Pass']
+|--- Maths <= 39.50
+|   |--- class: Fail
+|--- Maths >  39.50
+|   |--- class: Pass
+
+Subjects: ['Maths']
+Model saved successfully (demonstration model, not evaluated)
+Maths: Predicted result: Pass
+Maths: Predicted result: Fail
+Students processed: 5
+Results generated successfully
+Students processed: 5
+Results generated successfully
+['Pass' 'Fail']
+|--- English <= 39.50
+|   |--- class: Fail
+|--- English >  39.50
+|   |--- English <= 77.50
+|   |   |--- class: Pass
+|   |--- English >  77.50
+|   |   |--- class: Fail
+
+Subjects: ['Maths', 'English', 'Science']
+Model saved successfully (demonstration model, not evaluated)
+Maths: English: Science: Predicted result: Fail
+Maths: English: Science: Predicted result: Pass
+Students processed: 4
+Results generated successfully
+Students processed: 4
+Results generated successfully
+Subjects: ['Maths', 'English', 'Science']
+Records generated: 5000
+Raw accuracy: 99.9
+[[686   1]
+ [  0 313]]
+Improved accuracy: 100.0
+|--- Minimum <= 32.50
+|   |--- class: Fail
+|--- Minimum >  32.50
+|   |--- Average <= 39.67
+|   |   |--- class: Fail
+|   |--- Average >  39.67
+|   |   |--- class: Pass
+
+Students processed: 2
+Results generated successfully
+Maths,English,Science,Result,PredictedResult
+33,42,44,Fail,Pass
+33,42,45,Pass,Pass
+Raw accuracy: 99.9
+[[686   1]
+ [  0 313]]
+Improved accuracy: 100.0
+Updated test accuracy: 100.0
+|--- Minimum <= 32.50
+|   |--- class: Fail
+|--- Minimum >  32.50
+|   |--- Average <= 39.83
+|   |   |--- class: Fail
+|   |--- Average >  39.83
+|   |   |--- class: Pass
+
+Students processed: 2
+Results generated successfully
+Maths,English,Science,Result,PredictedResult
+33,42,44,Fail,Fail
+33,42,45,Pass,Pass
+Students processed: 4
+Results generated successfully
+RollNo,Name,Maths,English,Science,PredictedResult
+1,Anita,90,82,70,Pass
+2,Basanti,65,78,25,Fail
+3,Rahul,34,37,35,Fail
+4,Amit,50,60,70,Pass
+Subjects: ['Maths', 'English', 'Science', 'Hindi', 'History']
+Records generated: 5000
+Raw accuracy: 100.0
+[[859   0]
+ [  0 141]]
+Improved accuracy: 100.0
+|--- Minimum <= 32.50
+|   |--- class: Fail
+|--- Minimum >  32.50
+|   |--- class: Pass
+
+Maths: English: Science: Hindi: History: Predicted result: Pass
+Students processed: 4
+Results generated successfully
+RollNo,Name,Maths,English,Science,Hindi,History,PredictedResult
+1,Anita,90,82,70,65,75,Pass
+2,Basanti,65,78,25,90,95,Fail
+3,Rahul,33,42,45,40,40,Pass
+4,Amit,40,40,40,40,40,Pass
+Subjects: ['Maths', 'English', 'Science', 'Hindi', 'History']
+Records generated: 5000
+Raw accuracy: 99.7
+[[879   1]
+ [  2 118]]
+Improved accuracy: 100.0
+|--- Minimum <= 34.50
+|   |--- class: Fail
+|--- Minimum >  34.50
+|   |--- Average <= 49.50
+|   |   |--- class: Fail
+|   |--- Average >  49.50
+|   |   |--- class: Pass
+
+Students processed: 4
+Results generated successfully
+RollNo,Name,Maths,English,Science,Hindi,History,PredictedResult
+1,Anita,90,82,70,65,75,Pass
+2,Basanti,65,78,25,90,95,Fail
+3,Rahul,33,42,45,40,40,Fail
+4,Amit,40,40,40,40,40,Fail
