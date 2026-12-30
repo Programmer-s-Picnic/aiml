@@ -1,0 +1,112 @@
+test_invalid (test_exam.ExamTests.test_invalid) ... ok
+test_policy (test_exam.ExamTests.test_policy) ... ok
+test_schema (test_exam.ExamTests.test_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+Maths (out of 100): Pass
+3 results written
+RollNo,Name,Maths,Result
+1,Anita,65,Pass
+2,Basanti,39,Fail
+3,Rahul,40,Pass
+|--- Maths <= 39.50
+|   |--- class: Fail
+|--- Maths >  39.50
+|   |--- class: Pass
+
+Small demonstration dataset: no independent test
+|--- Maths <= 39.50
+|   |--- class: Fail
+|--- Maths >  39.50
+|   |--- class: Pass
+
+Maths (out of 100): Predicted result: Fail
+Maths (out of 100): Predicted result: Pass
+3 predictions written
+3 predictions written
+RollNo,Name,Maths,PredictedResult
+1,Anita,65,Pass
+2,Basanti,39,Fail
+3,Rahul,40,Pass
+Maths (out of 100): English (out of 80): Science (out of 50): Pass
+6 results written
+RollNo,Name,Maths,English,Science,Result
+1,Anita,90,72,45,Pass
+2,Basanti,40,35,20,Pass
+3,Rahul,100,34,50,Fail
+4,Amit,90,50,19,Fail
+5,Priya,75,60,30,Pass
+6,Rohan,39,80,50,Fail
+Maths (out of 100): English (out of 80): Science (out of 50): Predicted result: Fail
+6 predictions written
+RollNo,Name,Maths,English,Science,PredictedResult
+1,Anita,90,72,45,Fail
+2,Basanti,40,35,20,Pass
+3,Rahul,100,34,50,Fail
+4,Amit,90,50,19,Fail
+5,Priya,75,60,30,Fail
+6,Rohan,39,80,50,Fail
+Records generated: 5000
+Test accuracy: 1.0
+|--- English <= 34.50
+|   |--- class: Fail
+|--- English >  34.50
+|   |--- Maths <= 39.50
+|   |   |--- class: Fail
+|   |--- Maths >  39.50
+|   |   |--- Science <= 19.50
+|   |   |   |--- class: Fail
+|   |   |--- Science >  19.50
+|   |   |   |--- class: Pass
+
+Maths (out of 100): English (out of 80): Science (out of 50): Predicted result: Pass
+6 predictions written
+RollNo,Name,Maths,English,Science,PredictedResult
+1,Anita,90,72,45,Pass
+2,Basanti,40,35,20,Pass
+3,Rahul,100,34,50,Fail
+4,Amit,90,50,19,Fail
+5,Priya,75,60,30,Pass
+6,Rohan,39,80,50,Fail
+Records generated: 5000
+Test accuracy: 1.0
+|--- History <= 29.50
+|   |--- class: Fail
+|--- History >  29.50
+|   |--- English <= 35.50
+|   |   |--- English <= 34.50
+|   |   |   |--- class: Fail
+|   |   |--- English >  34.50
+|   |   |   |--- History <= 30.50
+|   |   |   |   |--- class: Pass
+|   |   |   |--- History >  30.50
+|   |   |   |   |--- Hindi <= 62.00
+|   |   |   |   |   |--- class: Fail
+|   |   |   |   |--- Hindi >  62.00
+|   |   |   |   |   |--- Maths <= 36.50
+|   |   |   |   |   |   |--- class: Fail
+|   |   |   |   |   |--- Maths >  36.50
+|   |   |   |   |   |   |--- class: Pass
+|   |--- English >  35.50
+|   |   |--- Maths <= 39.50
+|   |   |   |--- class: Fail
+|   |   |--- Maths >  39.50
+|   |   |   |--- Hindi <= 29.50
+|   |   |   |   |--- class: Fail
+|   |   |   |--- Hindi >  29.50
+|   |   |   |   |--- Science <= 19.50
+|   |   |   |   |   |--- class: Fail
+|   |   |   |   |--- Science >  19.50
+|   |   |   |   |   |--- class: Pass
+
+6 predictions written
+RollNo,Name,Maths,English,Science,Hindi,History,PredictedResult
+1,Anita,90,72,45,50,45,Pass
+2,Basanti,40,35,20,30,30,Pass
+3,Rahul,100,34,50,75,60,Fail
+4,Amit,90,50,19,50,45,Fail
+5,Priya,75,60,30,50,45,Pass
+6,Rohan,90,72,45,50,29,Fail
