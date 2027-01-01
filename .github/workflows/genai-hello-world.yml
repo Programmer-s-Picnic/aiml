@@ -1,0 +1,41 @@
+name: Generative AI Hello World
+on:
+  push:
+    paths:
+      - 'generative-ai/01-hello-world/**'
+      - '.github/workflows/genai-hello-world.yml'
+  pull_request:
+    paths:
+      - 'generative-ai/01-hello-world/**'
+      - '.github/workflows/genai-hello-world.yml'
+  workflow_dispatch:
+    inputs:
+      run_gpt:
+        description: Download GPT-2 and run real inference
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s generative-ai/01-hello-world -v
+  gpt-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_gpt
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers
+      - working-directory: generative-ai/01-hello-world
+        run: |
+          python -c "from gpt_model import load_model, generate; prompt='Once upon a time'; output=generate(load_model(),prompt,10); print(output); assert output.startswith(prompt) and len(output)>len(prompt)"
